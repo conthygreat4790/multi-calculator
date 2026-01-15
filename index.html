@@ -136,25 +136,33 @@
         <div id="tab-arithmetic" class="tab-content p-6 md:p-8">
             <div class="text-center mb-8">
                 <h2 class="text-2xl font-bold text-slate-800">Arithmetic Calculator</h2>
-                <p class="text-slate-500">Standard Operations</p>
+                <p class="text-slate-500">Chain Operations (Respects Order of Ops)</p>
             </div>
 
-            <div class="flex flex-col items-center gap-4 max-w-lg mx-auto">
-                <input type="number" id="arith-num1" placeholder="First Number" class="w-full p-4 border border-slate-300 rounded-lg text-xl text-center focus:ring-2 focus:ring-indigo-500 outline-none">
-                
-                <div class="grid grid-cols-4 gap-4 w-full">
-                    <button onclick="calcArithmetic('+')" class="btn-press bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-2xl font-bold py-4 rounded-lg transition-colors"><i class="fa-solid fa-plus"></i></button>
-                    <button onclick="calcArithmetic('-')" class="btn-press bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-2xl font-bold py-4 rounded-lg transition-colors"><i class="fa-solid fa-minus"></i></button>
-                    <button onclick="calcArithmetic('*')" class="btn-press bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-2xl font-bold py-4 rounded-lg transition-colors"><i class="fa-solid fa-xmark"></i></button>
-                    <button onclick="calcArithmetic('/')" class="btn-press bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-2xl font-bold py-4 rounded-lg transition-colors"><i class="fa-solid fa-divide"></i></button>
-                </div>
+            <!-- Controls -->
+            <div class="flex justify-center gap-3 mb-6">
+                <button onclick="removeArithmeticRow()" class="btn-press bg-white text-rose-500 border-2 border-rose-200 hover:bg-rose-50 font-bold py-2 px-4 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-minus"></i> Remove
+                </button>
+                <button onclick="addArithmeticRow()" class="btn-press bg-white text-emerald-500 border-2 border-emerald-200 hover:bg-emerald-50 font-bold py-2 px-4 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Add Number
+                </button>
+            </div>
 
-                <input type="number" id="arith-num2" placeholder="Second Number" class="w-full p-4 border border-slate-300 rounded-lg text-xl text-center focus:ring-2 focus:ring-indigo-500 outline-none">
+            <!-- Dynamic Input Container -->
+            <div id="arith-container" class="flex flex-col gap-3 max-w-lg mx-auto mb-8">
+                <!-- JS will inject rows here -->
+            </div>
 
-                <div id="arith-result-container" class="w-full mt-6 bg-slate-50 border border-slate-200 rounded-xl p-6 text-center hidden">
-                    <span class="text-slate-500 text-sm uppercase tracking-wider font-bold">Result</span>
-                    <div id="arith-result" class="text-4xl font-mono font-bold text-indigo-600 mt-2">0</div>
-                </div>
+            <div class="flex justify-center mb-8">
+                <button onclick="calcArithmeticChain()" class="btn-press bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg text-lg transition-colors w-full max-w-lg">
+                    Calculate Result
+                </button>
+            </div>
+
+            <div id="arith-result-container" class="max-w-lg mx-auto mt-6 bg-slate-50 border border-slate-200 rounded-xl p-6 text-center hidden">
+                <span class="text-slate-500 text-sm uppercase tracking-wider font-bold">Result</span>
+                <div id="arith-result" class="text-4xl font-mono font-bold text-indigo-600 mt-2">0</div>
             </div>
         </div>
 
@@ -162,38 +170,28 @@
         <div id="tab-fraction" class="tab-content p-6 md:p-8">
             <div class="text-center mb-8">
                 <h2 class="text-2xl font-bold text-slate-800">Fractional Calculator</h2>
-                <p class="text-slate-500">Mixed Numbers & Fractions (No Decimals)</p>
+                <p class="text-slate-500">Mixed Numbers & Fractions Chain</p>
             </div>
 
-            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 max-w-2xl mx-auto">
-                
-                <!-- Fraction 1 -->
-                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 flex items-center gap-2">
-                    <input type="number" id="frac1-whole" placeholder="0" class="w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none" title="Whole Number">
-                    <div class="flex flex-col gap-1">
-                        <input type="number" id="frac1-num" placeholder="Num" class="w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
-                        <div class="h-0.5 bg-slate-400 w-full"></div>
-                        <input type="number" id="frac1-den" placeholder="Den" class="w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
-                    </div>
-                </div>
+             <!-- Controls -->
+             <div class="flex justify-center gap-3 mb-6">
+                <button onclick="removeFractionRow()" class="btn-press bg-white text-rose-500 border-2 border-rose-200 hover:bg-rose-50 font-bold py-2 px-4 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-minus"></i> Remove
+                </button>
+                <button onclick="addFractionRow()" class="btn-press bg-white text-emerald-500 border-2 border-emerald-200 hover:bg-emerald-50 font-bold py-2 px-4 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Add Fraction
+                </button>
+            </div>
 
-                <!-- Operators -->
-                <div class="grid grid-cols-2 md:grid-cols-1 gap-2">
-                    <button onclick="calcFraction('+')" class="btn-press bg-indigo-500 hover:bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus"></i></button>
-                    <button onclick="calcFraction('-')" class="btn-press bg-indigo-500 hover:bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-minus"></i></button>
-                    <button onclick="calcFraction('*')" class="btn-press bg-indigo-500 hover:bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-                    <button onclick="calcFraction('/')" class="btn-press bg-indigo-500 hover:bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-divide"></i></button>
-                </div>
+            <!-- Dynamic Input Container -->
+            <div id="frac-container" class="flex flex-col gap-4 max-w-2xl mx-auto mb-8">
+                 <!-- JS will inject rows here -->
+            </div>
 
-                <!-- Fraction 2 -->
-                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 flex items-center gap-2">
-                    <input type="number" id="frac2-whole" placeholder="0" class="w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none" title="Whole Number">
-                    <div class="flex flex-col gap-1">
-                        <input type="number" id="frac2-num" placeholder="Num" class="w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
-                        <div class="h-0.5 bg-slate-400 w-full"></div>
-                        <input type="number" id="frac2-den" placeholder="Den" class="w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
-                    </div>
-                </div>
+            <div class="flex justify-center mb-8">
+                <button onclick="calcFractionChain()" class="btn-press bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg text-lg transition-colors w-full max-w-md">
+                    Calculate Result
+                </button>
             </div>
 
             <div id="frac-result-container" class="max-w-md mx-auto mt-8 bg-slate-50 border border-slate-200 rounded-xl p-6 text-center hidden">
@@ -283,7 +281,7 @@
             if (inputCount < MAX_INPUTS) {
                 inputCount++;
                 countDisplay.innerText = inputCount;
-                renderInputs(); // Simpler to re-render to keep indices correct, though less performant, it's fine for 25 items
+                renderInputs(); 
                 updateButtons();
             }
         }
@@ -398,117 +396,304 @@
                     <span class="font-mono text-lg font-semibold text-slate-800 bg-slate-100 px-3 py-1 rounded text-right">${value}</span></div>`;
         }
 
-        // ==================== ARITHMETIC LOGIC ====================
-        function calcArithmetic(op) {
-            const n1 = parseFloat(document.getElementById('arith-num1').value);
-            const n2 = parseFloat(document.getElementById('arith-num2').value);
+        // ==================== ARITHMETIC LOGIC (CHAIN) ====================
+        let arithCount = 2;
+        const arithContainer = document.getElementById('arith-container');
+        
+        function renderArithmetic() {
+            // Preserve values
+            const oldValues = [];
+            const oldOps = [];
+            const inputs = arithContainer.querySelectorAll('input.arith-val');
+            const selects = arithContainer.querySelectorAll('select.arith-op');
+            inputs.forEach(inp => oldValues.push(inp.value));
+            selects.forEach(sel => oldOps.push(sel.value));
+
+            arithContainer.innerHTML = '';
+
+            for (let i = 0; i < arithCount; i++) {
+                // If not first item, add operator dropdown
+                if (i > 0) {
+                    const opWrapper = document.createElement('div');
+                    opWrapper.className = 'flex justify-center input-fade-in';
+                    const select = document.createElement('select');
+                    select.className = 'arith-op bg-slate-100 border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500';
+                    select.innerHTML = `
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*">×</option>
+                        <option value="/">÷</option>
+                    `;
+                    // Restore op
+                    if (i-1 < oldOps.length) select.value = oldOps[i-1];
+                    
+                    opWrapper.appendChild(select);
+                    arithContainer.appendChild(opWrapper);
+                }
+
+                // Add Input
+                const inpWrapper = document.createElement('div');
+                inpWrapper.className = 'input-fade-in';
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.className = 'arith-val w-full p-4 border border-slate-300 rounded-lg text-xl text-center focus:ring-2 focus:ring-indigo-500 outline-none';
+                input.placeholder = 'Number ' + (i + 1);
+                
+                // Restore val
+                if (i < oldValues.length) input.value = oldValues[i];
+
+                inpWrapper.appendChild(input);
+                arithContainer.appendChild(inpWrapper);
+            }
+        }
+
+        function addArithmeticRow() {
+            if (arithCount < 25) {
+                arithCount++;
+                renderArithmetic();
+            }
+        }
+
+        function removeArithmeticRow() {
+            if (arithCount > 2) {
+                arithCount--;
+                renderArithmetic();
+            }
+        }
+
+        function calcArithmeticChain() {
+            const inputs = arithContainer.querySelectorAll('input.arith-val');
+            const selects = arithContainer.querySelectorAll('select.arith-op');
             const resDiv = document.getElementById('arith-result');
             const cont = document.getElementById('arith-result-container');
+            
+            let values = [];
+            let ops = [];
 
-            if (isNaN(n1) || isNaN(n2)) {
-                resDiv.innerText = "Invalid Input";
+            // Gather Data
+            let error = false;
+            inputs.forEach(inp => {
+                if (inp.value.trim() === '') error = true;
+                values.push(parseFloat(inp.value));
+            });
+            selects.forEach(sel => ops.push(sel.value));
+
+            if (error || values.some(isNaN)) {
+                resDiv.innerText = "Please fill all fields";
                 cont.classList.remove('hidden');
                 return;
             }
 
-            let res;
-            switch(op) {
-                case '+': res = n1 + n2; break;
-                case '-': res = n1 - n2; break;
-                case '*': res = n1 * n2; break;
-                case '/': res = n2 !== 0 ? n1 / n2 : "undefined"; break;
+            // ORDER OF OPERATIONS IMPLEMENTATION
+            // Pass 1: Multiplication and Division
+            for (let i = 0; i < ops.length; i++) {
+                if (ops[i] === '*' || ops[i] === '/') {
+                    let val1 = values[i];
+                    let val2 = values[i+1];
+                    let res;
+                    if (ops[i] === '*') res = val1 * val2;
+                    else {
+                        if (val2 === 0) {
+                            resDiv.innerText = "Undefined (Div by 0)";
+                            cont.classList.remove('hidden');
+                            return;
+                        }
+                        res = val1 / val2;
+                    }
+                    
+                    // Replace values[i] and values[i+1] with res
+                    values.splice(i, 2, res);
+                    // Remove executed op
+                    ops.splice(i, 1);
+                    // Decrement i to re-check this index (since next op shifted down)
+                    i--;
+                }
             }
 
-            if (typeof res === 'number') {
-                // Round to reasonable decimals
-                res = parseFloat(res.toFixed(6)); 
+            // Pass 2: Addition and Subtraction
+            // Now we just accumulate from left to right as + and - have same precedence
+            let finalResult = values[0];
+            for (let i = 0; i < ops.length; i++) {
+                let nextVal = values[i+1];
+                if (ops[i] === '+') finalResult += nextVal;
+                else if (ops[i] === '-') finalResult -= nextVal;
             }
 
-            resDiv.innerText = res;
+            // Rounding
+            finalResult = parseFloat(finalResult.toFixed(6));
+            resDiv.innerText = finalResult;
             cont.classList.remove('hidden');
         }
 
-        // ==================== FRACTION LOGIC ====================
-        function calcFraction(op) {
-            const getVal = (id) => parseFloat(document.getElementById(id).value) || 0;
+        // Initialize Arithmetic
+        renderArithmetic();
+
+
+        // ==================== FRACTION LOGIC (CHAIN) ====================
+        let fracCount = 2;
+        const fracContainer = document.getElementById('frac-container');
+
+        function renderFraction() {
+            // Save state
+            const oldState = [];
+            const oldOps = [];
             
-            // Allow empty numerator if whole number exists (treat as whole/1)
-            // But if numerator exists, denominator must exist and not be 0
-            
-            // Helper to get improper fraction {n, d}
-            const getImproper = (prefix) => {
-                let w = document.getElementById(prefix + '-whole').value;
-                let n = document.getElementById(prefix + '-num').value;
-                let d = document.getElementById(prefix + '-den').value;
+            const rows = fracContainer.querySelectorAll('.frac-row');
+            const selects = fracContainer.querySelectorAll('select.frac-op');
+
+            rows.forEach(row => {
+                const w = row.querySelector('.f-whole').value;
+                const n = row.querySelector('.f-num').value;
+                const d = row.querySelector('.f-den').value;
+                oldState.push({w, n, d});
+            });
+            selects.forEach(sel => oldOps.push(sel.value));
+
+            fracContainer.innerHTML = '';
+
+            for (let i = 0; i < fracCount; i++) {
+                // Op
+                if (i > 0) {
+                    const opWrapper = document.createElement('div');
+                    opWrapper.className = 'flex justify-center input-fade-in';
+                    const select = document.createElement('select');
+                    select.className = 'frac-op bg-slate-100 border border-slate-300 text-slate-700 font-bold py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500';
+                    select.innerHTML = `
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*">×</option>
+                        <option value="/">÷</option>
+                    `;
+                    if (i-1 < oldOps.length) select.value = oldOps[i-1];
+                    opWrapper.appendChild(select);
+                    fracContainer.appendChild(opWrapper);
+                }
+
+                // Fraction Row
+                const row = document.createElement('div');
+                row.className = 'frac-row bg-slate-100 p-4 rounded-xl border border-slate-200 flex items-center justify-center gap-2 input-fade-in';
                 
-                // Parse
-                w = w === '' ? 0 : parseFloat(w);
-                n = n === '' ? 0 : parseFloat(n);
-                
-                // Default denominator is 1 if blank, but if numerator is set, denom needs to be set. 
-                // Let's assume blank denom = 1.
-                d = d === '' ? 1 : parseFloat(d);
+                const wVal = (i < oldState.length) ? oldState[i].w : '';
+                const nVal = (i < oldState.length) ? oldState[i].n : '';
+                const dVal = (i < oldState.length) ? oldState[i].d : '';
+
+                row.innerHTML = `
+                    <input type="number" class="f-whole w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="0" value="${wVal}" title="Whole Number">
+                    <div class="flex flex-col gap-1">
+                        <input type="number" class="f-num w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-sm" placeholder="Num" value="${nVal}">
+                        <div class="h-0.5 bg-slate-400 w-full"></div>
+                        <input type="number" class="f-den w-16 p-2 text-center border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-sm" placeholder="Den" value="${dVal}">
+                    </div>
+                `;
+                fracContainer.appendChild(row);
+            }
+        }
+
+        function addFractionRow() {
+            if (fracCount < 25) {
+                fracCount++;
+                renderFraction();
+            }
+        }
+
+        function removeFractionRow() {
+            if (fracCount > 2) {
+                fracCount--;
+                renderFraction();
+            }
+        }
+
+        function calcFractionChain() {
+            const rows = fracContainer.querySelectorAll('.frac-row');
+            const selects = fracContainer.querySelectorAll('select.frac-op');
+            const err = document.getElementById('error-msg-frac');
+            const resCont = document.getElementById('frac-result-container');
+            const resDiv = document.getElementById('frac-result');
+
+            let fractions = [];
+            let ops = [];
+            let error = false;
+
+            // Helper to get improper {n, d}
+            const getImproper = (row) => {
+                let w = parseFloat(row.querySelector('.f-whole').value) || 0;
+                let n = parseFloat(row.querySelector('.f-num').value) || 0;
+                let dRaw = row.querySelector('.f-den').value;
+                let d = (dRaw === '') ? 1 : parseFloat(dRaw); // Default to 1 if empty
 
                 if (d === 0) return null; // Error
 
-                // Convert to improper
-                // Handle negatives in whole numbers logic: -1 1/2 = -1.5 = -3/2
-                // If w is negative, we treat the fraction part as adding to the magnitude of the negative
-                // e.g. -1 1/2 -> -(1 + 1/2)
                 const isNeg = w < 0;
                 w = Math.abs(w);
-                
                 let improperN = (w * d) + n;
                 if (isNeg) improperN = -improperN;
                 
                 return { n: improperN, d: d };
             };
 
-            const f1 = getImproper('frac1');
-            const f2 = getImproper('frac2');
-            const err = document.getElementById('error-msg-frac');
-            const resCont = document.getElementById('frac-result-container');
-            const resDiv = document.getElementById('frac-result');
+            // Gather Data
+            rows.forEach(row => {
+                const f = getImproper(row);
+                if (!f) error = true;
+                else fractions.push(f);
+            });
+            selects.forEach(sel => ops.push(sel.value));
 
-            if (!f1 || !f2) {
+            if (error) {
                 err.classList.remove('hidden');
                 resCont.classList.add('hidden');
                 return;
             }
-
             err.classList.add('hidden');
-            let resN, resD;
 
-            if (op === '+') {
-                resN = (f1.n * f2.d) + (f2.n * f1.d);
-                resD = f1.d * f2.d;
-            } else if (op === '-') {
-                resN = (f1.n * f2.d) - (f2.n * f1.d);
-                resD = f1.d * f2.d;
-            } else if (op === '*') {
-                resN = f1.n * f2.n;
-                resD = f1.d * f2.d;
-            } else if (op === '/') {
-                if (f2.n === 0) {
-                    resDiv.innerText = "undefined";
-                    resCont.classList.remove('hidden');
-                    return;
+            // Math Functions for Improper Fractions
+            const performOp = (f1, f2, op) => {
+                let resN, resD;
+                if (op === '+') {
+                    resN = (f1.n * f2.d) + (f2.n * f1.d);
+                    resD = f1.d * f2.d;
+                } else if (op === '-') {
+                    resN = (f1.n * f2.d) - (f2.n * f1.d);
+                    resD = f1.d * f2.d;
+                } else if (op === '*') {
+                    resN = f1.n * f2.n;
+                    resD = f1.d * f2.d;
+                } else if (op === '/') {
+                    if (f2.n === 0) return null; // Div by 0
+                    resN = f1.n * f2.d;
+                    resD = f1.d * f2.n;
                 }
-                resN = f1.n * f2.d;
-                resD = f1.d * f2.n;
+                
+                if (resD < 0) { resN = -resN; resD = -resD; }
+                const common = gcd(Math.abs(resN), resD);
+                return { n: resN / common, d: resD / common };
+            };
+
+            // PASS 1: Mult/Div
+            for (let i = 0; i < ops.length; i++) {
+                if (ops[i] === '*' || ops[i] === '/') {
+                    const res = performOp(fractions[i], fractions[i+1], ops[i]);
+                    if (!res) {
+                        resDiv.innerText = "Undefined";
+                        resCont.classList.remove('hidden');
+                        return;
+                    }
+                    fractions.splice(i, 2, res);
+                    ops.splice(i, 1);
+                    i--;
+                }
             }
 
-            // Normalize signs
-            if (resD < 0) { resN = -resN; resD = -resD; }
+            // PASS 2: Add/Sub
+            let finalFrac = fractions[0];
+            for (let i = 0; i < ops.length; i++) {
+                finalFrac = performOp(finalFrac, fractions[i+1], ops[i]);
+            }
 
-            // Simplify
-            const common = gcd(Math.abs(resN), resD);
-            resN /= common;
-            resD /= common;
-
-            // Convert back to mixed
-            const isResNeg = resN < 0;
-            const absN = Math.abs(resN);
+            // Display Logic
+            const isResNeg = finalFrac.n < 0;
+            const absN = Math.abs(finalFrac.n);
+            const resD = finalFrac.d;
             
             const whole = Math.floor(absN / resD);
             const remN = absN % resD;
@@ -517,10 +702,8 @@
             const signStr = isResNeg ? '-' : '';
 
             if (remN === 0) {
-                // Integer result
                 html = `<span class="text-4xl">${signStr}${whole}</span>`;
             } else {
-                // Mixed or Fraction
                 if (whole !== 0) {
                     html = `<span class="text-4xl mr-2">${signStr}${whole}</span>`;
                 } else if (isResNeg) {
@@ -545,6 +728,7 @@
 
         // Initialize Data Tab
         initData();
+        renderFraction();
         // Set Default Tab
         switchTab('data');
 
